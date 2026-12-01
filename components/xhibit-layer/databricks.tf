@@ -39,6 +39,7 @@ resource "databricks_cluster" "shared_autoscaling" {
   cluster_name            = "Dlrm Crime Shared Autoscaling ${var.env}"
   spark_version           = data.databricks_spark_version.latest_lts.id
   node_type_id            = var.dbrics_node_type_id
+  driver_node_type_id     = var.dbrics_node_type_id
   autotermination_minutes = var.dbrics_auto_termination_mins
   autoscale {
     min_workers = var.dbrics_min_workers
