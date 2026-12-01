@@ -29,17 +29,17 @@ parameters:
       - deployment: 'sbox_xhibit'
         environment: 'sbox'
         component: 'xhibit-layer'
-        service_connection: 'DTS-DATAINGEST-SBOX'
+        service_connection: 'DTS-DATAINGEST-SBOX-WIF'
         dependsOn: 'Precheck'
       - deployment: 'stg_xhibit'
         environment: 'stg'
         component: 'xhibit-layer'
-        service_connection: 'DTS-DATAINGEST-STG'
+        service_connection: 'DTS-DATAINGEST-STG-WIF'
         dependsOn: 'sbox_xhibit'
       - deployment: 'prod_xhibit'
         environment: 'prod'
         component: 'xhibit-layer'
-        service_connection: 'DTS-DATAINGEST-PROD'
+        service_connection: 'DTS-DATAINGEST-PROD-WIF'
         dependsOn: 'stg_xhibit'
 
 variables:
@@ -57,15 +57,15 @@ stages:
   - stage: Precheck
     jobs:
       - job:
-        pool: 
+        pool:
           vmImage: ${{ variables.agentImage }}
         steps:
           - template: steps/terraform-precheck.yaml@cnp-azuredevops-libraries
             parameters:
               keyvaultName: 'infra-vault-nonprod'
               keyvaultSecret: 'azure-devops-sp-token'
-              serviceConnection: 'azurerm-sandbox'
-              kvConnectedServiceName: 'azurerm-sandbox'
+              serviceConnection: 'DCD-CFT-Sandbox-WIF'
+              kvConnectedServiceName: 'DCD-CFT-Sandbox-WIF'
               overrideAction: ${{ parameters.overrideAction }}
 
   - ${{ each deployment in parameters.environment_components }}:
@@ -85,5 +85,5 @@ stages:
                 terraformInitSubscription: ${{ variables.terraformInitSubscription }}
                 product: ${{ variables.product }}
                 planCommandOptions: '-compact-warnings'
-                kvConnectedServiceName: 'azurerm-sandbox'
+                kvConnectedServiceName: 'DCD-CFT-Sandbox-WIF'
                 publishPlanResults: true
