@@ -5,7 +5,8 @@ data "azurerm_databricks_workspace" "this" {
 }
 
 provider "databricks" {
-  host = data.azurerm_databricks_workspace.this.workspace_url
+  host      = data.azurerm_databricks_workspace.this.workspace_url
+  auth_type = "azure-cli"
 }
 
 data "databricks_spark_version" "latest_lts" {
