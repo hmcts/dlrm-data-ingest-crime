@@ -8,6 +8,7 @@ provider "databricks" {
   alias      = "account"
   host       = "https://accounts.azuredatabricks.net" # Azure Accounts API endpoint
   account_id = data.azurerm_key_vault_secret.databricks_account_id.value
+  auth_type  = "azure-cli"
 }
 
 data "databricks_metastore" "this" {
