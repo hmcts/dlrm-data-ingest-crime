@@ -85,6 +85,8 @@ stages:
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
+                  mkdir -p "$(Agent.TempDirectory)/azcli"
+                  cp -R "${AZURE_CONFIG_DIR}/." "$(Agent.TempDirectory)/azcli/"
                   az account show --query "{subscriptionId:id, tenantId:tenantId}" -o table
             - template: steps/terraform.yaml@cnp-azuredevops-libraries
               parameters:
